@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zip Archiver - Text File Extractor</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .container { background: #f5f5f5; padding: 30px; border-radius: 10px; }
+        h1 { color: #333; }
+        .hint { background: #fff3cd; padding: 10px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📁 Zip Archiver - Text File Extractor</h1>
+        <p>Upload a zip file containing .txt files to extract and view them.</p>
+        
+        <div class="hint">
+            <strong>Note:</strong> This service only extracts and displays .txt files.
+            Make sure your zip contains properly formatted text files!
+        </div>
+        
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="zipfile" accept=".zip" required>
+            <br><br>
+            <button type="submit">Upload & Extract</button>
+        </form>
+        
+        <p><small>Challenge: Can you find what's hidden outside the extraction directory?</small></p>
+    </div>
+</body>
+</html>

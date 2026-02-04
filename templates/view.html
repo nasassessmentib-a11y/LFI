@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Extracted Files</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        ul { list-style-type: none; padding: 0; }
+        li { margin: 10px 0; }
+        a { color: #0066cc; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .hint { background: #fff3cd; padding: 10px; border-radius: 5px; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <h1>📄 Extracted Text Files</h1>
+    <p>Extraction ID: {{ extract_id }}</p>
+    
+    <div class="hint">
+        <strong>Hint:</strong> The system only allows viewing .txt files, 
+        but what if we can traverse directories? 🤔
+    </div>
+    
+    {% if files %}
+        <ul>
+        {% for file in files %}
+            <li>
+                📝 <a href="/extracted/{{ extract_id }}/view?file={{ file }}">
+                    {{ file }}
+                </a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No .txt files found in the zip archive.</p>
+    {% endif %}
+    
+    <br>
+    <a href="/">← Upload another zip</a>
+</body>
+</html>
